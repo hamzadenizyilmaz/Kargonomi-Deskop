@@ -1,0 +1,26 @@
+<Window x:Class="KargonomiDesktop.Shell.ApiKeyWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="API Anahtarı" Width="500" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="15"
+        Background="{DynamicResource Surface}" Foreground="{DynamicResource Text}">
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Styles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Window.Resources>
+  <StackPanel Margin="20">
+    <Label x:Name="KeyLabel" Content="_API anahtarı" Target="{Binding ElementName=KeyBox}" Padding="0" Foreground="{DynamicResource Text}" />
+    <PasswordBox x:Name="KeyBox" Height="38" Margin="0,6,0,0" Padding="8,0" VerticalContentAlignment="Center" MaxLength="4096"
+                 Background="{DynamicResource Field}" Foreground="{DynamicResource Text}" BorderBrush="{DynamicResource Line}" CaretBrush="{DynamicResource Text}"
+                 AutomationProperties.AutomationId="ApiKeyInput" AutomationProperties.LabeledBy="{Binding ElementName=KeyLabel}" />
+    <TextBlock x:Name="Status" MinHeight="22" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Danger}"
+               AutomationProperties.AutomationId="ApiKeyStatus" AutomationProperties.LiveSetting="Assertive" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+      <Button x:Name="CancelButton" Content="İptal" IsCancel="True" Style="{StaticResource SecondaryButton}" AutomationProperties.AutomationId="ApiKeyCancel" />
+      <Button x:Name="SaveButton" Content="Kaydet" IsDefault="True" Margin="8,0,0,0" Click="OnSave" Style="{StaticResource PrimaryButton}" AutomationProperties.AutomationId="ApiKeySave" />
+    </StackPanel>
+  </StackPanel>
+</Window>

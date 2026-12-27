@@ -1,221 +1,258 @@
 <p align="center">
-  <a href="https://www.bilhost.com/"><img src="assets/branding/bilhost-logo.svg" alt="Bilhost" height="58"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://www.kargonomi.com.tr/"><img src="assets/branding/kargonomi-logo.png" alt="Kargonomi" height="58"></a>
+  <a href="https://www.bilhost.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="KargonomiDesktop/Assets/readme/bilhost-koyu.svg"><img src="KargonomiDesktop/Assets/bilhost-logo.svg" alt="Bilhost" height="36"></picture></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://www.kargonomi.com.tr/"><picture><source media="(prefers-color-scheme: dark)" srcset="KargonomiDesktop/Assets/readme/kargonomi-koyu.png"><img src="KargonomiDesktop/Assets/kargonomi-logo.png" alt="Kargonomi" height="36"></picture></a>
 </p>
 
-<h1 align="center">Kargonomi Masaüstü İstemcisi</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="KargonomiDesktop/Assets/readme/baslik-koyu.svg">
+  <img src="KargonomiDesktop/Assets/readme/baslik-acik.svg" alt="Kargonomi Desktop: gönderi, fiyat, firma, barkod, takip" width="100%">
+</picture>
 
 <p align="center">
-  Kargonomi API ile gönderi, fiyat, barkod ve webhook işlemlerini tek pencereden yöneten Electron masaüstü uygulaması
+  <a href="https://github.com/hamzadenizyilmaz/Kargonomi-Deskop/releases/latest"><img src="https://img.shields.io/github/v/release/hamzadenizyilmaz/Kargonomi-Deskop?label=s%C3%BCr%C3%BCm&color=1d4ed8" alt="Son sürüm"></a>
+  <a href="https://github.com/hamzadenizyilmaz/Kargonomi-Deskop/releases"><img src="https://img.shields.io/github/downloads/hamzadenizyilmaz/Kargonomi-Deskop/total?label=indirme&color=1d4ed8" alt="İndirme sayısı"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20ve%2011-1d4ed8" alt="Windows 10 ve 11">
+  <img src="https://img.shields.io/badge/.NET-10-1d4ed8" alt=".NET 10">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-GPL--3.0-1d4ed8" alt="GPL-3.0"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/sürüm-2.5.0--Enterprise-1f6feb" alt="Sürüm 2.5.0-Enterprise">
-  <img src="https://img.shields.io/badge/platform-Windows-0078d4" alt="Platform Windows">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-GPL--3.0-blue" alt="GPL-3.0 lisansı"></a>
+  <a href="https://github.com/hamzadenizyilmaz/Kargonomi-Deskop/releases/latest"><b>İndir</b></a> |
+  <a href="#kurulum">Kurulum</a> |
+  <a href="#özellikler">Özellikler</a> |
+  <a href="#ekranlar">Ekranlar</a> |
+  <a href="#güvenlik">Güvenlik</a> |
+  <a href="#sorun-giderme">Sorun giderme</a> |
+  <a href="#derleme">Derleme</a>
 </p>
 
-Kargonomi Masaüstü İstemcisi; gönderi oluşturma, fiyat karşılaştırma, kargo firması seçimi, barkod yazdırma, depo, konum ve webhook işlemlerini Kargonomi API üzerinden yürüten bir Electron ve React uygulamasıdır. API anahtarı işletim sisteminin güvenli depolama altyapısıyla şifrelenerek saklanır ve arayüze hiçbir zaman geri gönderilmez.
+Kargonomi hesabınızla çalışan Windows uygulaması. Gönderi açar, kargo firmalarının fiyatlarını yan yana gösterir, barkodu yazıcıya gönderir. Kargonomi API anahtarı gerekir.
 
-Proje Hamza Deniz Yılmaz ve Beyza Gül tarafından geliştirilmektedir. Kargonomi'nin resmî ürünü değildir; API'nin güncel davranışı ve kullanım koşulları için Kargonomi belgeleri esas alınmalıdır.
+Bağımsız bir projedir, Kargonomi'nin resmî ürünü değildir.
+
+## Nasıl çalışır
+
+<img src="KargonomiDesktop/Assets/readme/tanitim.gif" alt="Yeni gönderi açma, kargo firması seçme ve barkod yazdırma" width="100%">
+
+Kayıttaki alıcı, firma ve fiyatlar örnektir.
+
+## Kurulum
+
+1. [Son sürüm](https://github.com/hamzadenizyilmaz/Kargonomi-Deskop/releases/latest) sayfasından `Kargonomi-Setup.exe` dosyasını indirip çalıştırın.
+2. Uygulamada **API Anahtarı Tanımla** düğmesine basın.
+3. Kargonomi panelinden aldığınız anahtarı yapıştırın.
+
+| Gereksinim | Değer |
+|---|---|
+| İşletim sistemi | Windows 10 1809 veya üzeri, 64 bit |
+| Yönetici yetkisi | Gerekmez |
+| .NET | Paketin içinde gelir |
+| WebView2 | Eksikse kurulum Microsoft'tan indirir |
+
+Kurmadan kullanmak için `Kargonomi-Portable.zip` dosyasını açıp `Kargonomi.Desktop.exe` dosyasını çalıştırın. Bu pakette WebView2 bilgisayarda yüklü olmalıdır.
+
+> [!WARNING]
+> Kurulum dosyasında kod imzası yok, SmartScreen uyarı verebilir. Dosyayı yalnızca bu deponun sürüm sayfasından indirin ve özetini karşılaştırın:
+>
+> ```powershell
+> Get-FileHash .\Kargonomi-Setup.exe -Algorithm SHA256
+> ```
+>
+> Çıkan değer, aynı sayfadaki `SHA256SUMS.txt` içindekiyle aynı olmalıdır.
+
+2.5.0 kullanıyorsanız onu ayrıca kaldırın. Eski ayarlar ve API anahtarı yeni sürüme geçmez.
+
+## Özellikler
+
+| Bölüm | Yapabildikleriniz |
+|---|---|
+| **Dashboard** | Gönderi sayıları, durum dağılımı, son gönderiler ve bakiye |
+| **Gönderiler** | Numara, alıcı, takip veya sipariş numarasıyla arama; durum, firma, depo ve tarih filtresi; CSV ve Excel dışa aktarma |
+| **Yeni Gönderi** | Depodan veya farklı göndericiden gönderi açma, birden fazla paket, otomatik taslak |
+| **Fiyat Karşılaştırma** | Firmaları fiyata göre görme ve seçme. KDV dahil ve hariç teklifler ayrı değerlendirilir |
+| **Barkod** | Önizleme, PDF kaydetme, tek seferde 50 gönderiye kadar yazdırma |
+| **Depolar** | Listeleme, yeni depo ekleme, varsayılan depo seçme |
+| **Lokasyonlar** | İl ve ilçeleri API numaralarıyla görme |
+| **Webhook** | Ekleme, düzenleme ve silme |
+| **Tanılama** | Son istekler, gecikme, hata kodları ve kişisel veri içermeyen rapor |
+| **Ayarlar** | Açık ve koyu tema, zaman aşımı, yazıcı ve barkod tercihleri |
+
+### Kısayollar
+
+| Tuş | İşlem |
+|---|---|
+| `Ctrl` + `N` | Yeni gönderi |
+| `Ctrl` + `F` | Gönderilerde ara |
+| `F5` | Yenile |
+
+### Aynı gönderi iki kez açılmaz
+
+Bağlantı tam gönderi oluşturulurken koparsa kaydın açılıp açılmadığı belli olmaz. Uygulama bu durumda isteği kendiliğinden tekrarlamaz.
+
+```mermaid
+flowchart LR
+    A[Gönderi Oluştur] --> B[İstek bilgisayara kaydedilir]
+    B --> C{Yanıt geldi mi?}
+    C -- Evet --> D[Gönderi açıldı]
+    C -- Hayır --> E[Sonucu belirsiz olarak bekler]
+    E -- Kontrol Et --> F[Kargonomi'deki kayıtlarla eşleştirilir]
+    F -- Bulundu --> D
+    F -- Bulunamadı --> G[Karar kullanıcıya bırakılır]
+```
 
 ## Ekranlar
 
-| Ekran | İşlemler |
-|---|---|
-| Kurulum | API adresi, API anahtarı ve istek zaman aşımını tanımlama; bağlantıyı test etme |
-| Dashboard | Gönderi özet kartları, durum dağılımı, kullanılabilir bakiye, hızlı işlemler ve son gönderiler |
-| Gönderiler | Arama; durum, kargo firması, tarih ve depo filtreleri; sayfalama ve satır işlemleri |
-| Yeni Gönderi | Gönderici, alıcı, paket ve kontrol adımlarından oluşan gönderi oluşturma akışı |
-| Gönderi Detayı | Gönderi bilgileri, fiyatlandırma, zaman çizelgesi ve duruma göre değişen işlemler |
-| Gönderi Düzenleme | Düzenlenebilir alanları güncelleme ve kaydedilmemiş değişiklik uyarısı |
-| Fiyat Karşılaştırma | Kargo seçeneklerini karşılaştırma, otomatik seçim ve kargo firmasını onaylama |
-| Barkod | PDF önizleme, yazdırma, farklı kaydetme ve harici uygulamada açma |
-| Depolar | Kargonomi hesabındaki depo kayıtlarını listeleme, depo oluşturma ve seçilen depodan gönderi başlatma |
-| Lokasyonlar | İl ve ilçe listelerini ve konum servislerinin durumunu görüntüleme |
-| Webhook'lar | Listeleme, oluşturma, düzenleme ve silme |
-| Bakiyem | Kullanılabilir bakiyeyi görüntüleme |
-| Tanılama | Bağlantı durumu, gecikme ve uygulama sürümü; maskelenmiş tanılama bilgisini kopyalama |
-| Ayarlar | Bağlantı, görünüm, tanılama, güncellemeler ve hakkında bölümleri |
+<table>
+  <tr>
+    <td width="50%"><img src="KargonomiDesktop/Assets/readme/dashboard.png" alt="Dashboard"><br><b>Dashboard</b></td>
+    <td width="50%"><img src="KargonomiDesktop/Assets/readme/gonderiler.png" alt="Gönderiler"><br><b>Gönderiler</b></td>
+  </tr>
+  <tr>
+    <td><img src="KargonomiDesktop/Assets/readme/ozet.png" alt="Gönderi özeti"><br><b>Gönderi özeti</b></td>
+    <td><img src="KargonomiDesktop/Assets/readme/fiyat.png" alt="Fiyat karşılaştırma"><br><b>Fiyat karşılaştırma</b></td>
+  </tr>
+  <tr>
+    <td><img src="KargonomiDesktop/Assets/readme/barkod.png" alt="Barkod"><br><b>Barkod</b></td>
+    <td><img src="KargonomiDesktop/Assets/readme/koyu.png" alt="Koyu tema"><br><b>Koyu tema</b></td>
+  </tr>
+</table>
 
-Arayüz, "Kargonomi Desktop — Enterprise Logistics Control Center" Figma tasarımına göre hazırlanmıştır. Açık, koyu ve sistem teması bulunur; koyu temada bağlantı, durum ve hata metinleri okunaklı tonlarla gösterilir. Uygulama 1280 × 720 ve üzeri pencere boyutları için tasarlanmıştır; 1366 pikselden dar pencerelerde yan menü simge görünümüne geçer.
-
-## Klavye kullanımı
-
-| Tuş | Davranış |
-|---|---|
-| `Tab` / `Shift + Tab` | Etkileşimli öğeler arasında ileri ve geri gitme |
-| `Enter` | Odaktaki aksiyonu çalıştırma |
-| `Escape` | Diyalog, açılır liste ve satır menüsünü kapatma |
-| Ok tuşları | Menüler, seçenek listeleri ve tema seçicisinde gezinme |
-| `Ctrl + S` / `Cmd + S` | Gönderi düzenleme, depo ve webhook formlarını kaydetme |
-
-Diyalog veya satır menüsü kapandığında odak, onu açan öğeye döner.
-
-## Teknoloji
-
-| Bileşen | Sürüm |
-|---|---|
-| Electron | 44 |
-| React | 19 |
-| TypeScript | 6 |
-| Vite | 8 |
-| electron-builder | 26 |
-| electron-updater | 6.8.9 |
-| API istemcisi | `@kargonomi/client` |
-
-## Gereksinimler
-
-- Node.js 24 ve npm 12 veya üzeri
-- `@kargonomi/client` paketi (bkz. [API istemci paketi](#api-istemci-paketi))
-- API işlemleri için geçerli bir Kargonomi API anahtarı
-
-## Proje yapısı
-
-| Dizin / dosya | İçerik |
-|---|---|
-| `src/main/` | Electron ana süreci: pencere, güvenli anahtar deposu, ayarlar, IPC işleyicileri, tanılama ve güncelleme hizmeti |
-| `src/preload/` | Arayüze yalnızca tanımlı işlemleri açan köprü (`window.kargonomi`) |
-| `src/renderer/` | React arayüzü: ekranlar, bileşenler, stiller ve simgeler |
-| `src/shared/` | Ana süreç ile arayüz arasında paylaşılan IPC kanalları ve türler |
-| `assets/` | Uygulama simgeleri ve marka görselleri |
-| `appsettings.json` | Varsayılan Kargonomi API adresi |
-| `scripts/` | Derleme yardımcıları |
-| `dist-electron/`, `dist-renderer/` | Derleme çıktıları |
-| `artifacts/` | electron-builder ara çıktıları |
-| `setup/` | Dağıtıma hazır kurulum dosyası ve güncelleme bilgileri |
-
-## Yapılandırma
-
-Varsayılan temel API adresi `appsettings.json` dosyasından okunur:
-
-```json
-{
-  "Kargonomi": {
-    "BaseUrl": "https://app.kargonomi.com.tr/api/v1/"
-  }
-}
-```
-
-Kullanıcı ayarları (API adresi, istek zaman aşımı, tema ve otomatik güncelleme tercihi) Electron'un kullanıcı veri dizinindeki `settings.json` dosyasında tutulur. Temel adres yalnızca `https://` ile başlayabilir; zaman aşımı 1–120 saniye arasında olmalıdır.
-
-API anahtarı kurulum ekranında veya **Ayarlar → Bağlantı** bölümünde girilir. Anahtar önce bağlantı testiyle doğrulanır, ardından işletim sisteminin güvenli depolama altyapısıyla (Electron `safeStorage`) şifrelenerek kullanıcı veri dizinindeki `secure/api-token.bin` dosyasına yazılır. Kaydedilen anahtar ekranda yeniden gösterilmez. API anahtarını `appsettings.json` dosyasına, ortam dosyalarına veya kaynak koda yazmayın.
-
-## API istemci paketi
-
-Uygulama, Kargonomi API isteklerini `@kargonomi/client` paketiyle yapar. Bu paket `package.json` dosyasında şu an `file:../NodeJS` olarak tanımlıdır. Bu nedenle Kargonomi API deposundaki `NodeJS` paketi, bu projenin bir üst dizininde derlenmiş olarak bulunmalıdır:
-
-```text
-çalışma-dizini/
-├── NodeJS/          @kargonomi/client
-└── <bu proje>/
-```
-
-```powershell
-npm ci --prefix ../NodeJS
-npm --prefix ../NodeJS run build
-```
-
-Proje bağımsız bir depoda kullanılacaksa bu bağımlılık, paketin yayımlandığı kaynağa göre güncellenmelidir.
-
-API istemcisi, React ve yazı tipleri derleme sırasında uygulama dosyalarına gömülür; bu yüzden `devDependencies` içinde yer alırlar ve kurulum paketine ayrıca kopyalanmazlar. `dependencies` içinde yalnızca çalışma anında gereken `electron-updater` bulunur.
-
-## Kurulum ve çalıştırma
-
-```powershell
-npm ci
-npm run build
-npm start
-```
-
-`npm ci` komutu bağımlılıklarla birlikte Electron çalışma dosyasını da indirir. `npm start` derlenmiş uygulamayı açar.
-
-### Geliştirme modu
-
-Arayüz değişikliklerini uygulamayı yeniden derlemeden görmek için Vite geliştirme sunucusunu kullanın:
-
-```powershell
-# 1. terminal
-npm run dev
-
-# 2. terminal
-npm run build
-$env:VITE_DEV_SERVER_URL = "http://localhost:5173"
-npm start
-```
-
-macOS ve Linux kabuklarında ikinci terminalde `VITE_DEV_SERVER_URL=http://localhost:5173 npm start` komutu kullanılabilir. Vite farklı bir port bildirirse adresi ona göre değiştirin. Ana süreç veya köprü (`src/main/`, `src/preload/`) değiştiğinde `npm run build` komutunu yeniden çalıştırın.
-
-Geliştirme sırasında `F12` ve `Ctrl + Shift + I` geliştirici araçlarını açar, `Ctrl + R` arayüzü yeniden yükler. Paketlenmiş sürümde bu kısayollar kapalıdır.
-
-## Doğrulama
-
-```powershell
-npm run lint
-npm run typecheck
-npm run verify
-```
-
-`verify` komutu kod biçimi, tür denetimi ve derleme adımlarını sırayla çalıştırır. Bu kontroller gerçek Kargonomi hesabına istek göndermez.
-
-## Kurulum dosyası
-
-```powershell
-npm run setup
-```
-
-Bu komut uygulamayı derler, Windows kurulum dosyasını (NSIS) oluşturur ve sürümde yayımlanacak dosyaları `setup/` dizinine toplar:
-
-| Dosya | Kullanım |
-|---|---|
-| `Kargonomi-Masaustu-<sürüm>-<mimari>.exe` | Kullanıcıya verilecek kurulum dosyası |
-| `Kargonomi-Masaustu-<sürüm>-<mimari>.exe.blockmap` | Güncellemede yalnızca değişen blokların indirilmesi |
-| `latest.yml` | Otomatik güncellemenin okuduğu sürüm bilgisi |
-| `<sürüm>.zip` | Proje kaynak kodu; `.gitignore` kapsamındaki dosyalar eklenmez |
-
-Kaynak kodu arşivi, Git'in izlediği ve yok saymadığı dosyalardan oluşturulur; bu nedenle komut bir Git çalışma dizininde çalıştırılmalıdır. `setup/` dizini her çalıştırmada yeniden oluşturulur.
-
-Kurulum sihirbazı hedef dizinin değiştirilmesine izin verir; uygulama kaldırıldığında kullanıcı verileri silinmez. electron-builder'ın ara çıktıları `artifacts/` dizininde kalır. Kurulum yapmadan çalıştırılabilir bir dizin için `npm run package:dir` komutunu kullanın; sonuç `artifacts/win-unpacked/` dizinine yazılır.
-
-Bu projede kod imzalama yapılandırılmamıştır. İmzasız kurulum dosyası açılırken Windows SmartScreen uyarı gösterebilir.
-
-## Otomatik güncelleme
-
-Paketlenmiş sürüm, [github.com/hamzadenizyilmaz/Kargonomi-Deskop-APP](https://github.com/hamzadenizyilmaz/Kargonomi-Deskop-APP/releases) deposunun Releases bölümünü `electron-updater` ile denetler ve en güncel sürümü indirir. Depo bilgisi `package.json` içindeki `build.publish` alanındadır; güncellemelerin kullanıcılara ulaşması için deponun herkese açık olması gerekir. Güncelleme denetimi, indirme, indirmeyi iptal etme ve yeniden başlatma adımları **Ayarlar → Güncellemeler** bölümünden yönetilir. Otomatik güncelleme açıkken uygulama her açılışta yeni sürümü denetler, bulduğu sürümü arka planda indirir ve kapanırken kurar; indirme sürerken iptal edilebilir. Otomatik güncelleme aynı bölümden kapatılabilir.
-
-Yeni sürüm yayımlarken `npm run setup` ile `setup/` dizinine toplanan dosyaları aynı GitHub sürümüne ekleyin; otomatik güncelleme için kurulum dosyası, `.blockmap` ve `latest.yml` birlikte bulunmalıdır.
-
-Uygulama sürümü `-Enterprise` ekini taşıdığından güncelleme denetimi yalnızca etiketi aynı ekle biten GitHub sürümlerini dikkate alır. Yeni sürümde `package.json` içindeki sürümü `2.6.0-Enterprise` gibi artırın ve GitHub sürüm etiketini `2.6.0-Enterprise` ya da `v2.6.0-Enterprise` biçiminde oluşturun. `2.6.0` gibi eksiz etiketler kurulu uygulamaya güncelleme olarak sunulmaz. İndirilen dosya, `latest.yml` içindeki SHA-512 özetiyle doğrulanır. Geliştirme ortamında çalışan uygulama güncelleme denetimi yapmaz.
+Ekranlardaki veriler örnektir.
 
 ## Güvenlik
 
-- Arayüz sürecinde Node.js erişimi kapalıdır; bağlam yalıtımı ve Chromium korumalı alanı açıktır.
-- Arayüz yalnızca köprüde tanımlı IPC işlemlerini çağırabilir; API anahtarı arayüze hiçbir zaman gönderilmez.
-- İçerik güvenliği politikası betik ve stil kaynaklarını uygulama paketiyle sınırlar.
-- Uygulama içinde başka adrese gezinme engellenir; yalnızca `https://` bağlantıları varsayılan tarayıcıda açılır.
-- Tanılama kayıtları yalnızca işlem adı, yöntem, uç nokta, durum kodu, süre, tekrar sayısı, correlation ID ve yanıt işlenemediğinde sorunlu alanın adını içerir; istek başlıkları, gövdeleri ve alan değerleri kaydedilmez.
-- Kayıtlar bellekte tutulur, en fazla 500 kayıt saklanır ve telefon, adres ile kimlik numarası desenleri maskelenir.
-- Otomatik yeniden deneme yalnızca güvenli `GET` isteklerinde uygulanır.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="KargonomiDesktop/Assets/readme/anahtar-koyu.svg">
+  <img src="KargonomiDesktop/Assets/readme/anahtar-acik.svg" alt="API anahtarı C# tarafında kalır, arayüze gönderilmez" width="100%">
+</picture>
 
-Bir güvenlik açığı bulduysanız herkese açık issue oluşturmadan önce [SECURITY.md](SECURITY.md) içindeki bildirim yolunu kullanın.
+- API anahtarı ayrı bir Windows penceresinde girilir ve Windows hesabınıza bağlı olarak (DPAPI) şifrelenir.
+- Anahtar yalnızca `https://app.kargonomi.com.tr` adresine gider. Yönlendirmeler izlenmez.
+- Taslaklar diskte şifreli durur.
+- Uygulama bilgisayarda ağ portu açmaz.
 
-## Belgeler
+Açık bildirmek için [SECURITY.md](SECURITY.md) dosyasına bakın.
 
-- [GitHub deposu](https://github.com/hamzadenizyilmaz/Kargonomi-Deskop-APP)
-- [Sürümler ve kurulum dosyaları](https://github.com/hamzadenizyilmaz/Kargonomi-Deskop-APP/releases)
-- [Katkı rehberi](CONTRIBUTING.md)
-- [Güvenlik politikası](SECURITY.md)
-- [Değişiklik geçmişi](CHANGELOG.md)
-- [Davranış kuralları](CODE_OF_CONDUCT.md)
+<details>
+<summary><b>Veriler nerede durur</b></summary>
+
+<br>
+
+| Konum | İçerik |
+|---|---|
+| `%LOCALAPPDATA%\Kargonomi Desktop\Data` | Ayarlar, şifreli API anahtarı, taslaklar, il ve ilçe önbelleği |
+| `%LOCALAPPDATA%\Kargonomi Desktop\Logs` | Günlükler. 14 gün saklanır, süre Ayarlar'dan değişir |
+
+Uygulamayı kaldırırken bu klasörün silinip silinmeyeceği sorulur.
+
+</details>
+
+## Sorun giderme
+
+Hata ekranında `KGD-` ile başlayan bir kod görünür. En sık karşılaşılanlar:
+
+| Kod | Anlamı | Çözüm |
+|---|---|---|
+| `KGD-AUTH-002` | API anahtarı geçersiz | Kargonomi panelinden yeni anahtar alın, **Ayarlar > Anahtarı Değiştir** ile girin |
+| `KGD-NET-002` | Bağlantı kurulamadı | DNS, güvenlik duvarı ve proxy ayarlarını kontrol edin |
+| `KGD-NET-003` | İstek zaman aşımına uğradı | Süreyi Ayarlar'dan artırın, en fazla 120 saniye |
+| `KGD-API-005` | İşlem sonucu doğrulanamadı | Yeni gönderide üstteki uyarıdan **İncele > Kontrol Et** yolunu izleyin, gönderiyi yeniden açmayın |
+| `KGD-SHP-008` | Gönderi durumu bu işleme uygun değil | Listeyi yenileyip gönderinin durumuna bakın |
+| `KGD-PRT-001` | Yazıcı bulunamadı | Yazıcının Windows'ta kurulu ve açık olduğunu kontrol edin |
+
+80 kodun tamamı [Erorr_Code.md](Erorr_Code.md) dosyasında.
+
+Hata bildirirken **Tanılama** ekranındaki raporu ekleyin: [yeni kayıt aç](https://github.com/hamzadenizyilmaz/Kargonomi-Deskop/issues/new). API anahtarı veya müşteri bilgisi yazmayın.
+
+## Derleme
+
+.NET SDK 10.0.400, Node.js 22.12 ve PowerShell 7 veya üzeri gerekir.
+
+```powershell
+git clone https://github.com/hamzadenizyilmaz/Kargonomi-Deskop.git
+cd Kargonomi-Deskop
+dotnet run --project KargonomiDesktop
+```
+
+Visual Studio için `Kargonomi.Desktop.sln` dosyasını açın. İlk derleme npm paketlerini de kurar.
+
+Kurulum dosyası ve taşınabilir paket:
+
+```powershell
+./KargonomiDesktop/Installer/build.ps1
+```
+
+Çıktılar `artifacts/release` klasörüne yazılır.
+
+<details>
+<summary><b>Klasörler</b></summary>
+
+<br>
+
+| Klasör | İçerik |
+|---|---|
+| `Api` | Kargonomi API istemcisi |
+| `Bridge`, `DTOs` | C# ile React arasındaki mesajlar |
+| `Services`, `Validation` | İş kuralları |
+| `Models`, `Helpers`, `Errors` | Ortak türler |
+| `Storage`, `Security`, `Logging` | SQLite, API anahtarı, günlük |
+| `Printing`, `Updates` | Barkod yazdırma, güncelleme |
+| `Shell`, `Hosting` | WPF penceresi ve başlangıç |
+| `WebUI` | React arayüzü |
+| `Installer` | Paketleme betiği ve Inno Setup dosyası |
+| `Assets` | Simge, logolar ve bu sayfanın görselleri |
+
+</details>
+
+<details>
+<summary><b>Kullanılan API uçları</b></summary>
+
+<br>
+
+| Yöntem | Uç |
+|---|---|
+| `GET` | `/user/credit` |
+| `GET` `POST` | `/shipments` |
+| `GET` `PUT` `PATCH` `DELETE` | `/shipments/{id}` |
+| `POST` | `/shipments/cancel` |
+| `GET` | `/shipments/{id}/barcode` |
+| `GET` | `/shipment-price-comparison/{id}` |
+| `POST` | `/confirm-shipping-price` |
+| `GET` `POST` | `/warehouses` |
+| `GET` | `/states` |
+| `GET` | `/cities/{stateId}` |
+| `GET` `POST` | `/webhooks` |
+| `GET` `PUT` `DELETE` | `/webhooks/{id}` |
+
+Okuma istekleri bağlantı hatasında en fazla üç kez denenir. Kayıt değiştiren istekler tekrarlanmaz.
+
+[Kargonomi API belgeleri](https://www.kargonomi.com.tr/help/api-dokumantasyonu/kargonomi-api/)
+
+</details>
+
+<details>
+<summary><b>Güncelleme paketini imzalama</b></summary>
+
+<br>
+
+Uygulama yeni sürümü her durumda bildirir. İçeriden kurulum, paket ECDSA P-256 anahtarıyla imzalandığında açılır. Anahtar dosyasının yolunu `KARGONOMI_UPDATE_KEY` değişkenine verip `build.ps1` betiğini çalıştırın. Anahtarı depoya koymayın.
+
+</details>
+
+<details>
+<summary><b>Kod eklerken</b></summary>
+
+<br>
+
+- Yeni köprü işlemi: `Bridge/BridgeOperations.cs` ve `WebUI/app/lib/contracts.ts` birlikte değişir.
+- Yeni hata kodu: `Errors`, `WebUI/app/lib/errors.ts` ve [Erorr_Code.md](Erorr_Code.md) dosyalarına eklenir.
+- C# uyarıları hata sayılır. Arayüz için `npm run lint` ve `npm run typecheck` çalıştırın.
+
+</details>
 
 ## Geliştiriciler
 
-- [Hamza Deniz Yılmaz](https://github.com/hamzadenizyilmaz)
-- [Beyza Gül](https://github.com/beyzagul02)
+[Hamza Deniz Yılmaz](https://github.com/hamzadenizyilmaz) ve [Beyza Gül](https://github.com/beyzagul02). [Bilhost](https://www.bilhost.com/) destekler.
 
-Proje [Bilhost](https://www.bilhost.com/) desteğiyle geliştirilmektedir. Kargonomi adı ve logosu Kargonomi'ye, Bilhost adı ve logosu Bilhost'a aittir.
-
-## Lisans
-
-Kaynak kod [GNU General Public License v3.0](LICENSE) kapsamında sunulur. Paket tanımlarında aynı lisansın SPDX karşılığı olan `GPL-3.0-only` ifadesi kullanılır.
+[Değişiklikler](CHANGELOG.md) | [Davranış kuralları](CODE_OF_CONDUCT.md) | [GPL-3.0 lisansı](LICENSE)

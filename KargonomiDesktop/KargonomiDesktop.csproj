@@ -1,0 +1,97 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>3.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>Kargonomi Desktop</Product>
+    <Authors>Hamza Deniz Yılmaz, Beyza Gül</Authors>
+    <Company>Hamza Deniz Yılmaz</Company>
+    <Copyright>Telif hakkı © 2026 Hamza Deniz Yılmaz ve Beyza Gül</Copyright>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/hamzadenizyilmaz/Kargonomi-Deskop</RepositoryUrl>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Kargonomi.Desktop</AssemblyName>
+    <RootNamespace>KargonomiDesktop</RootNamespace>
+    <StartupObject>KargonomiDesktop.Program</StartupObject>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
+    <WebView2EnableCsWinRTProjection>false</WebView2EnableCsWinRTProjection>
+    <DefaultItemExcludes>$(DefaultItemExcludes);WebUI\**;Installer\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(BundleRuntime)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <RestoreLockedMode>true</RestoreLockedMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+    <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="Assets\icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+    <PackageReference Include="Serilog" Version="4.4.2" />
+    <PackageReference Include="Serilog.Extensions.Logging" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
+    <PackageDownload Include="Tools.InnoSetup" Version="[7.1.1]" />
+  </ItemGroup>
+
+  <!-- Paketteki .NET sürümünü sabitler. -->
+  <Target Name="PinBundledRuntime" BeforeTargets="ProcessFrameworkReferences">
+    <ItemGroup>
+      <KnownFrameworkReference Update="@(KnownFrameworkReference)" Condition="'%(TargetFramework)' == 'net10.0' and ('%(Identity)' == 'Microsoft.NETCore.App' or '%(Identity)' == 'Microsoft.WindowsDesktop.App')" LatestRuntimeFrameworkVersion="10.0.16" />
+    </ItemGroup>
+  </Target>
+
+  <!-- React arayüzünü derler ve EXE'ye gömer. -->
+  <ItemGroup>
+    <WebUiSource Include="WebUI\app\**;WebUI\index.html;WebUI\vite.config.ts;WebUI\package-lock.json" />
+  </ItemGroup>
+  <Target Name="InstallWebUi" BeforeTargets="BuildWebUi" Condition="!Exists('WebUI\node_modules')">
+    <Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="WebUI" />
+  </Target>
+  <Target Name="BuildWebUi" Inputs="@(WebUiSource)" Outputs="WebUI\dist\index.html">
+    <Exec Command="npm run build" WorkingDirectory="WebUI" />
+  </Target>
+  <Target Name="EmbedWebUi" BeforeTargets="AssignTargetPaths" DependsOnTargets="BuildWebUi">
+    <ItemGroup>
+      <WebUiFile Include="WebUI\dist\**" />
+      <EmbeddedResource Include="@(WebUiFile)" LogicalName="ui/$([System.String]::Copy('%(WebUiFile.RecursiveDir)').Replace('\','/'))%(WebUiFile.Filename)%(WebUiFile.Extension)" WithCulture="false" Type="Non-Resx" />
+    </ItemGroup>
+  </Target>
+</Project>

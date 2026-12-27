@@ -1,32 +1,8 @@
-# Davranış Kuralları
+# Davranış kuralları
 
-Kargonomi Masaüstü İstemcisi; Hamza Deniz Yılmaz ve Beyza Gül tarafından yönetilen, Bilhost destekli bağımsız bir açık kaynak çalışmasıdır. Tüm katılımcılardan saygılı, güvenli ve teknik açıdan yapıcı davranmaları beklenir.
+- Saygılı olun. Taciz, tehdit ve ayrımcılık kabul edilmez.
+- Kişiyi değil kodu eleştirin.
+- API anahtarı, müşteri bilgisi veya gerçek gönderi verisi paylaşmayın.
+- Uygulamayı Kargonomi'nin resmî ürünü gibi tanıtmayın.
 
-## Beklenen davranışlar
-
-- İnsanlara deneyimi, kimliği, görevi veya teknik bilgi düzeyi nedeniyle ayrım yapmadan saygı gösterin.
-- Eleştiriyi kişilere değil, doğrulanabilir davranışlara ve teknik kararlara yöneltin.
-- Hata bildirimlerinde gerçek müşteri verileri yerine oluşturulmuş ve kişisel bilgi içermeyen örnekler kullanın.
-- Ekran görüntülerinde ve tanılama çıktılarında müşteri bilgilerini, barkodları ve API anahtarlarını gizleyin.
-- Kargonomi, Bilhost ve katkı sahiplerinin marka ve telif haklarına saygı gösterin.
-- Güvenlik sorunlarını açık bir tartışmaya taşımadan önce `SECURITY.md` belgesindeki bildirim sürecini izleyin.
-- Görüş ayrılıklarında gerekçeleri, doğrulama sonuçlarını ve kaynakları açıkça belirtin.
-
-## Kabul edilmeyen davranışlar
-
-Aşağıdaki davranışlar kabul edilmez:
-
-- taciz, tehdit, ayrımcılık veya kişisel saldırı;
-- kişisel bilgileri ilgili kişinin izni olmadan açıklama;
-- istenmeyen ve tekrarlayan içerik gönderme;
-- kasıtlı olarak kodu, veriyi veya çalışma ortamını bozma;
-- geçerli API anahtarı, gizli anahtar ya da müşteri gönderi bilgisi paylaşma;
-- uygulamayı Kargonomi'nin resmî ürünü olarak tanıtma.
-
-## Kuralların uygulanması
-
-Proje yöneticileri, bu kurallara aykırı içeriği düzenleyebilir veya kaldırabilir; gerekli durumlarda geçici ya da kalıcı katılım kısıtlaması uygulayabilir. Bir davranış sorununu açık GitHub kaydı yerine Hamza Deniz Yılmaz veya Beyza Gül'e GitHub profilleri üzerinden özel olarak bildirin.
-
-Bildirimler yalnızca değerlendirme için gerekli kişilerle paylaşılır. Kararlar; olayın niteliği, tekrarı, etkisi ve katılımcıların güvenliği dikkate alınarak verilir.
-
-Projeye katılan herkes bu kurallara ve GPL-3.0 lisans koşullarına uymayı kabul eder.
+Bir sorun olursa [Hamza Deniz Yılmaz](https://github.com/hamzadenizyilmaz) veya [Beyza Gül](https://github.com/beyzagul02) ile iletişime geçin. Kurallara uymayan içerik kaldırılır, gerekirse kişi engellenir.
